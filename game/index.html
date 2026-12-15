@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cartographer's Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>The Cartographer's Twins</h1>
+      <p id="scene-name">Scene 1 · Lantern Harbor</p>
+    </div>
+    <div id="remaining-box" aria-live="polite">
+      <span id="remaining-count">5</span>
+      <span id="remaining-label">differences<br>remaining</span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">×1</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">2:00</strong></div>
+      <div class="stat"><label>Hints</label><strong id="hints-left">3</strong></div>
+    </div>
+  </header>
+
+  <div id="timer-track"><div id="timer-bar"></div></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption>Original map</figcaption>
+      <canvas id="panel-left" width="560" height="420" tabindex="0" aria-label="Original picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption>The twin map</figcaption>
+      <canvas id="panel-right" width="560" height="420" tabindex="0" aria-label="Twin picture. Click a difference."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-stars">★★★</p>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Next scene →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls">
+    <div id="progress" aria-label="Scene progress"></div>
+    <p id="message">Click either picture where the twins disagree. Wrong clicks cost 5 seconds.</p>
+    <div id="buttons">
+      <button id="hint-button" type="button">◎ Hint <kbd>H</kbd></button>
+      <button id="pause-button" type="button">❚❚ Pause <kbd>P</kbd></button>
+      <button id="restart-button" type="button">↺ Restart <kbd>R</kbd></button>
+      <button id="mode-button" type="button">Mode: Timed</button>
+      <button id="sound-button" type="button">Sound: On</button>
+    </div>
+    <p id="keys">Keyboard: arrow keys move the brass lens, <kbd>Enter</kbd> marks, <kbd>H</kbd> hint, <kbd>P</kbd> pause, <kbd>R</kbd> restart</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
